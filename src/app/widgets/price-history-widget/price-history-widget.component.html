@@ -1,0 +1,40 @@
+<div class="widget-container">
+  <div class="widget-header">
+    <h3>Price History - {{ symbol }}</h3>
+  </div>
+  <div class="time-range-selector">
+    <button *ngFor="let range of timeRanges"
+      [class.active]="selectedRange === range.toLowerCase()"
+      (click)="selectRange(range)"
+      [disabled]="loading"
+      class="range-btn">
+      {{ range }}
+    </button>
+  </div>
+  <div class="widget-content">
+    <div *ngIf="loading" class="loading">Loading chart data...</div>
+    <div *ngIf="error && !loading" class="error">{{ error }}</div>
+    <div *ngIf="chartData && chartData.length > 0 && !loading" class="chart-stats">
+      <div class="stat-item">
+        <label>Latest Close</label>
+        <span>{{ formatPrice(getLatestPrice()) }}</span>
+      </div>
+      <div class="stat-item">
+        <label>Period High</label>
+        <span>{{ formatPrice(getHighLow().high) }}</span>
+      </div>
+      <div class="stat-item">
+        <label>Period Low</label>
+        <span>{{ formatPrice(getHighLow().low) }}</span>
+      </div>
+      <div class="stat-item">
+        <label>Total Volume</label>
+        <span>{{ formatVolume(getTotalVolume()) }}</span>
+      </div>
+      <div class="stat-item">
+        <label>Data Points</label>
+        <span>{{ chartData.length }}</span>
+      </div>
+    </div>
+  </div>
+</div>

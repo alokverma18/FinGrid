@@ -1,0 +1,136 @@
+.widget-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--border);
+  gap: 12px;
+}
+
+.widget-header {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.widget-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.refresh-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.toggle-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.toggle-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.toggle-btn.active {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+.widget-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.loading, .error, .no-data {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+  color: var(--text-secondary);
+}
+
+.error {
+  color: #ff6b6b;
+}
+
+.movers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mover-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  background: rgba(79, 195, 247, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.symbol-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.symbol {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.price {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.change-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: right;
+}
+
+.change-section.positive {
+  color: #51cf66;
+}
+
+.change-section.negative {
+  color: #ff6b6b;
+}
+
+.change {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.change-percent {
+  font-size: 12px;
+  opacity: 0.8;
+}
+

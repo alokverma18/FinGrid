@@ -1,0 +1,28 @@
+<div class="widget-container">
+  <div class="widget-header">
+    <h3>Volume Trend - {{ symbol }}</h3>
+    <button class="refresh-btn" (click)="refresh()" [disabled]="loading">⟳</button>
+  </div>
+  <div class="widget-content">
+    <div *ngIf="loading" class="loading">Loading volume data...</div>
+    <div *ngIf="error && !loading" class="error">{{ error }}</div>
+    <div *ngIf="chartData && chartData.length > 0 && !loading" class="volume-stats">
+      <div class="stat-item">
+        <label>Total Volume</label>
+        <span>{{ formatVolume(getTotalVolume()) }}</span>
+      </div>
+      <div class="stat-item">
+        <label>Avg Volume</label>
+        <span>{{ formatVolume(getAverageVolume()) }}</span>
+      </div>
+      <div class="stat-item">
+        <label>Max Volume</label>
+        <span>{{ formatVolume(getMaxVolume()) }}</span>
+      </div>
+      <div class="stat-item">
+        <label>Data Points</label>
+        <span>{{ chartData.length }}</span>
+      </div>
+    </div>
+  </div>
+</div>

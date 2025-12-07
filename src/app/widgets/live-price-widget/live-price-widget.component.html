@@ -1,0 +1,46 @@
+<div class="widget-container">
+  <div class="widget-header">
+    <h3>{{ symbol }}</h3>
+    <button class="refresh-btn" (click)="refresh()" [disabled]="loading">⟳</button>
+  </div>
+  <div class="widget-content">
+    <div *ngIf="loading" class="loading">Loading...</div>
+    <div *ngIf="error && !loading" class="error">{{ error }}</div>
+    <div *ngIf="quote && !loading" class="quote-data">
+      <div class="price-section">
+        <div class="current-price">{{ formatPrice(quote.regularMarketPrice) }}</div>
+        <div [class]="'change ' + getChangeClass()">
+          <span class="change-value">{{ formatChange(quote.regularMarketChange) }}</span>
+          <span class="change-percent">({{ formatChangePercent(quote.regularMarketChangePercent) }})</span>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat">
+          <label>Day High</label>
+          <span>{{ formatPrice(quote.regularMarketDayHigh) }}</span>
+        </div>
+        <div class="stat">
+          <label>Day Low</label>
+          <span>{{ formatPrice(quote.regularMarketDayLow) }}</span>
+        </div>
+        <div class="stat">
+          <label>52W High</label>
+          <span>{{ formatPrice(quote.fiftyTwoWeekHigh) }}</span>
+        </div>
+        <div class="stat">
+          <label>52W Low</label>
+          <span>{{ formatPrice(quote.fiftyTwoWeekLow) }}</span>
+        </div>
+        <div class="stat">
+          <label>Volume</label>
+          <span>{{ quote.regularMarketVolume | number }}</span>
+        </div>
+        <div class="stat">
+          <label>P/E Ratio</label>
+          <span>{{ quote.trailingPE ? (quote.trailingPE | number: '1.2-2') : 'N/A' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

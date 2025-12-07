@@ -1,0 +1,22 @@
+<div class="widget-container">
+  <div class="widget-header">
+    <h3>Stock Comparison</h3>
+    <button class="refresh-btn" (click)="refresh()" [disabled]="loading">⟳</button>
+  </div>
+  <div class="widget-content">
+    <div *ngIf="loading" class="loading">Loading comparison data...</div>
+    <div *ngIf="error && !loading" class="error">{{ error }}</div>
+    <div *ngIf="!loading" class="comparison-list">
+      <div *ngFor="let symbol of symbols" [class]="'comparison-item ' + getChangeClass(symbol)">
+        <div class="symbol-info">
+          <div class="symbol-name">{{ symbol }}</div>
+          <div class="symbol-price">{{ formatPrice(getLatestPrice(symbol)) }}</div>
+        </div>
+        <div class="symbol-change">
+          <div class="change-value">{{ formatPrice(getPriceChange(symbol)) }}</div>
+          <div class="change-percent">{{ getPriceChangePercent(symbol).toFixed(2) }}%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<div class="dashboard-wrapper">
+  <div class="dashboard-header">
+    <div class="header-content">
+      <h1>FinGrid</h1>
+      <p class="subtitle">Real-time Financial Dashboard</p>
+    </div>
+    <div class="header-actions">
+      <button class="action-btn" (click)="refreshAllWidgets()" title="Refresh all widgets">
+        🔄 Refresh All
+      </button>
+      <button class="action-btn reset" (click)="resetLayout()" title="Reset dashboard layout">
+        ⟲ Reset Layout
+      </button>
+    </div>
+  </div>
+
+  <div class="dashboard-container">
+    <div class="widgets-grid">
+      <div class="widget-card">
+        <app-live-price-widget [symbol]="'AAPL'"></app-live-price-widget>
+      </div>
+      <div class="widget-card">
+        <app-live-price-widget [symbol]="'MSFT'"></app-live-price-widget>
+      </div>
+      <div class="widget-card">
+        <app-live-price-widget [symbol]="'TSLA'"></app-live-price-widget>
+      </div>
+      <div class="widget-card wide">
+        <app-price-history-widget [symbol]="'AAPL'"></app-price-history-widget>
+      </div>
+      <div class="widget-card">
+        <app-market-movers-widget></app-market-movers-widget>
+      </div>
+      <div class="widget-card wide">
+        <app-comparison-widget></app-comparison-widget>
+      </div>
+      <div class="widget-card">
+        <app-volume-widget [symbol]="'AAPL'"></app-volume-widget>
+      </div>
+      <div class="widget-card">
+        <app-financials-widget [symbol]="'AAPL'"></app-financials-widget>
+      </div>
+      <div class="widget-card">
+        <app-news-widget [symbol]="'AAPL'"></app-news-widget>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,20 @@
+<div class="widget-container">
+  <div class="widget-header">
+    <h3>Latest News - {{ symbol }}</h3>
+    <button class="refresh-btn" (click)="refresh()" [disabled]="loading">⟳</button>
+  </div>
+  <div class="widget-content">
+    <div *ngIf="loading" class="loading">Loading news...</div>
+    <div *ngIf="error && !loading" class="error">{{ error }}</div>
+    <div *ngIf="news && news.length > 0 && !loading" class="news-list">
+      <div *ngFor="let article of news" class="news-item" (click)="openArticle(article.link)">
+        <div class="news-title">{{ article.title }}</div>
+        <div class="news-meta">
+          <span class="publisher">{{ article.publisher }}</span>
+          <span class="source">{{ article.source }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

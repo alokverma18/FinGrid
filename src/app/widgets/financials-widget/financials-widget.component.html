@@ -1,0 +1,37 @@
+<div class="widget-container">
+  <div class="widget-header">
+    <h3>Financial Summary - {{ symbol }}</h3>
+    <button class="refresh-btn" (click)="refresh()" [disabled]="loading">⟳</button>
+  </div>
+  <div class="widget-content">
+    <div *ngIf="loading" class="loading">Loading financial data...</div>
+    <div *ngIf="error && !loading" class="error">{{ error }}</div>
+    <div *ngIf="quote && !loading" class="financials-grid">
+      <div class="financial-item">
+        <label>Market Cap</label>
+        <span>{{ formatLargeNumber(quote.marketCap) }}</span>
+      </div>
+      <div class="financial-item">
+        <label>Current Price</label>
+        <span>{{ formatCurrency(quote.regularMarketPrice) }}</span>
+      </div>
+      <div class="financial-item">
+        <label>P/E Ratio</label>
+        <span>{{ quote.trailingPE ? (quote.trailingPE | number: '1.2-2') : 'N/A' }}</span>
+      </div>
+      <div class="financial-item">
+        <label>52W High</label>
+        <span>{{ formatCurrency(quote.fiftyTwoWeekHigh) }}</span>
+      </div>
+      <div class="financial-item">
+        <label>52W Low</label>
+        <span>{{ formatCurrency(quote.fiftyTwoWeekLow) }}</span>
+      </div>
+      <div class="financial-item">
+        <label>Day Volume</label>
+        <span>{{ formatLargeNumber(quote.regularMarketVolume) }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+

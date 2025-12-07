@@ -1,0 +1,28 @@
+<div class="widget-container">
+  <div class="widget-header">
+    <h3>Market Movers</h3>
+    <button class="refresh-btn" (click)="refresh()" [disabled]="loading">⟳</button>
+  </div>
+  <div class="toggle-buttons">
+    <button class="toggle-btn" [class.active]="showGainers" (click)="showGainers = true">Top Gainers 📈</button>
+    <button class="toggle-btn" [class.active]="!showGainers" (click)="showGainers = false">Top Losers 📉</button>
+  </div>
+  <div class="widget-content">
+    <div *ngIf="loading" class="loading">Loading market movers...</div>
+    <div *ngIf="error && !loading" class="error">{{ error }}</div>
+    <div *ngIf="!loading" class="movers-list">
+      <div *ngFor="let quote of (showGainers ? gainers : losers)" class="mover-item">
+        <div class="symbol-section">
+          <div class="symbol">{{ quote.symbol }}</div>
+          <div class="price">{{ formatPrice(quote.regularMarketPrice) }}</div>
+        </div>
+        <div [class]="'change-section ' + getChangeClass(quote.regularMarketChange)">
+          <div class="change">{{ formatChange(quote.regularMarketChange) }}</div>
+          <div class="change-percent">{{ formatChangePercent(quote.regularMarketChangePercent) }}</div>
+        </div>
+      </div>
+      <div *ngIf="(showGainers ? gainers : losers).length === 0" class="no-data">No data available</div>
+    </div>
+  </div>
+</div>
+
