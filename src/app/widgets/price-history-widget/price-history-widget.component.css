@@ -13,7 +13,11 @@
 
 .widget-header {
   display: flex;
-  padding-bottom: 12px;
+  flex: 0 0 var(--widget-header-height);
+  height: var(--widget-header-height);
+  align-items: center;
+  padding: 0 0 0 0;
+  box-sizing: border-box;
   border-bottom: 1px solid var(--border);
 }
 

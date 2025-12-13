@@ -14,8 +14,11 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
+  flex: 0 0 var(--widget-header-height);
+  height: var(--widget-header-height);
+  padding: 0 0 0 0;
+  box-sizing: border-box;
+  margin-bottom: 0;
   border-bottom: 1px solid var(--border);
 }
 
