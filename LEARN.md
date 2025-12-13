@@ -1,7 +1,9 @@
 # LEARN FinGrid
 
 ## Dashboard basics
-- Drag and resize widgets; changes persist in browser storage.
+- **Drag widgets:** Click and drag the widget header (title bar) to reposition widgets on the dashboard.
+- **Resize widgets:** Hover over widget edges and corners to reveal resize handles; drag to adjust size.
+- Layout changes persist automatically in browser storage.
 - Use **Refresh All** to reload widget data and **Reset Layout** to clear saved positions.
 - Remove a widget with ✕; reset the layout to bring the default set back.
 
