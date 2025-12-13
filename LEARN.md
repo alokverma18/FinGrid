@@ -2,7 +2,7 @@
 
 ## Dashboard basics
 - Drag and resize widgets; changes persist in browser storage.
-- Use 🔄 **Refresh All** to reload widget data and ⟲ **Reset Layout** to clear saved positions.
+- Use **Refresh All** to reload widget data and **Reset Layout** to clear saved positions.
 - Remove a widget with ✕; reset the layout to bring the default set back.
 
 ## Widgets at a glance
@@ -15,8 +15,9 @@
 - **Market Movers:** snapshot of several large-cap tickers.
 
 ## Data flow
-- Market data is requested through the Yahoo Finance proxy at `/api/yahoo`.
+- Market data is fetched via a proxy configured in `proxy.conf.json` that routes `/api/yahoo` requests to Yahoo Finance.
 - Layout state is stored under `fingrid-dashboard-layout` in `localStorage`.
+- When pointing the proxy to external providers, follow their rate limits and terms of service.
 
 ## Customize it
 - Adjust default symbols or grid positions in `src/app/dashboard/dashboard.component.ts`.

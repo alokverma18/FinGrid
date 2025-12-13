@@ -5,7 +5,7 @@ FinGrid is a modular Angular dashboard for tracking market data with drag-and-dr
 ## Quick start
 1. Install dependencies: `npm install`
 2. Run the app: `npm start` then open `http://localhost:4200/`
-3. Run tests (headless): `npm test -- --watch=false --browsers=ChromeHeadless`
+3. Run tests: `npm test`
 
 ## Scripts
 - `npm start` – serve the app locally
@@ -13,8 +13,8 @@ FinGrid is a modular Angular dashboard for tracking market data with drag-and-dr
 - `npm test` – execute unit tests
 
 ## Project highlights
-- Grid layout powered by Gridster for drag-and-drop control.
-- Angular 17 + ApexCharts for interactive visuals.
+- Grid layout powered by Gridster for drag-and-drop controls.
+- Angular 21 + ApexCharts for interactive visuals.
 - Modular widgets ready for market data sources.
 
 ## Learn more
