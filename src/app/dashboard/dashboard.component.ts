@@ -63,13 +63,23 @@ export class DashboardComponent implements OnInit {
     scrollSensitivity: 10,
     scrollSpeed: 20,
     enableEmptyCellClick: false,
-    enableOversroll: false,
-    enableUndoRedo: false,
-    enableTouchDrag: true,
-    enableDrag: true,
-    enableResize: true,
-    enableDragDrop: true,
-    resizableHandles: { s: true, e: true, n: true, w: true, se: true, sw: true, ne: true, nw: true },
+    draggable: {
+      enabled: true,
+      dragHandleClass: 'widget-header',
+    },
+    resizable: {
+      enabled: true,
+      handles: {
+        s: true,
+        e: true,
+        n: true,
+        w: true,
+        se: true,
+        sw: true,
+        ne: true,
+        nw: true
+      }
+    },
     pushItems: true,
     disablePushOnDrag: false,
     disablePushOnResize: false,
@@ -77,8 +87,6 @@ export class DashboardComponent implements OnInit {
     swap: false,
     swapWhileDragging: false,
     pushResizeItems: false,
-    displayGridBorder: false,
-    disable: false,
     itemChangeCallback: () => this.onItemChanged(),
     itemResizeCallback: () => this.onItemResized(),
   };
