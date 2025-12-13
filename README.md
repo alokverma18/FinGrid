@@ -2,6 +2,9 @@
 
 FinGrid is a modular Angular dashboard for tracking market data with drag-and-drop, resizable widgets.
 
+## Snapshot📸
+![Home](Snapshot.png)
+
 ## Quick start
 1. Install dependencies: `npm install`
 2. Run the app: `npm start` then open `http://localhost:4200/`
