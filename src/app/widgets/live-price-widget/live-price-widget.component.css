@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-height: 0;
   background: var(--surface);
   border-radius: 8px;
   padding: 16px;
@@ -46,10 +47,12 @@
 }
 
 .widget-content {
-  flex: 1;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-height: 0;
+  overflow: auto; /* allow scrolling */
 }
 
 .loading, .error {
@@ -124,4 +127,3 @@
   font-weight: 600;
   color: var(--text);
 }
-

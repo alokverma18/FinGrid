@@ -15,35 +15,48 @@
   </div>
 
   <div class="dashboard-container">
-    <div class="widgets-grid">
-      <div class="widget-card">
-        <app-live-price-widget [symbol]="'AAPL'"></app-live-price-widget>
-      </div>
-      <div class="widget-card">
-        <app-live-price-widget [symbol]="'MSFT'"></app-live-price-widget>
-      </div>
-      <div class="widget-card">
-        <app-live-price-widget [symbol]="'TSLA'"></app-live-price-widget>
-      </div>
-      <div class="widget-card wide">
-        <app-price-history-widget [symbol]="'AAPL'"></app-price-history-widget>
-      </div>
-      <div class="widget-card">
-        <app-market-movers-widget></app-market-movers-widget>
-      </div>
-      <div class="widget-card wide">
-        <app-comparison-widget></app-comparison-widget>
-      </div>
-      <div class="widget-card">
-        <app-volume-widget [symbol]="'AAPL'"></app-volume-widget>
-      </div>
-      <div class="widget-card">
-        <app-financials-widget [symbol]="'AAPL'"></app-financials-widget>
-      </div>
-      <div class="widget-card">
-        <app-news-widget [symbol]="'AAPL'"></app-news-widget>
-      </div>
-    </div>
+    <gridster [options]="options" class="gridster-container">
+      <gridster-item [item]="widget" *ngFor="let widget of dashboard" class="gridster-widget">
+        <div class="widget-header">
+          <h3>{{ widget.title }}</h3>
+          <button class="close-btn" (click)="removeWidget(widget.id)" title="Remove widget">
+            ✕
+          </button>
+        </div>
+        <div class="widget-content">
+          <ng-container [ngSwitch]="widget.type">
+            <app-live-price-widget
+              *ngSwitchCase="'live-price'"
+              [symbol]="widget.symbol || 'AAPL'">
+            </app-live-price-widget>
+            <app-price-history-widget
+              *ngSwitchCase="'price-history'"
+              [symbol]="widget.symbol || 'AAPL'">
+            </app-price-history-widget>
+            <app-volume-widget
+              *ngSwitchCase="'volume'"
+              [symbol]="widget.symbol || 'AAPL'">
+            </app-volume-widget>
+            <app-comparison-widget
+              *ngSwitchCase="'comparison'">
+            </app-comparison-widget>
+            <app-financials-widget
+              *ngSwitchCase="'financials'"
+              [symbol]="widget.symbol || 'AAPL'">
+            </app-financials-widget>
+            <app-news-widget
+              *ngSwitchCase="'news'"
+              [symbol]="widget.symbol || 'AAPL'">
+            </app-news-widget>
+            <app-market-movers-widget
+              *ngSwitchCase="'market-movers'">
+            </app-market-movers-widget>
+            <ng-container *ngSwitchDefault>
+              <p style="color:var(--text-secondary)">Unknown widget: {{ widget.type }}</p>
+            </ng-container>
+          </ng-container>
+        </div>
+      </gridster-item>
+    </gridster>
   </div>
 </div>
-
