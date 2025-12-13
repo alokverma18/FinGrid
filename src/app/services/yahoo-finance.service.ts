@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, of, forkJoin } from 'rxjs';
-import { map, catchError, timeout } from 'rxjs/operators';
+import { Observable, of, forkJoin, throwError } from 'rxjs';
+import { map, catchError, timeout, retryWhen, delay, take } from 'rxjs/operators';
 
 import {
   ChartData,
@@ -14,8 +14,10 @@ import {
 })
 export class YahooFinanceService {
 
-  private readonly baseChartUrl = '/api/yahoo/v8/finance/chart';
+  private readonly baseChartUrl = '/api/yahoo';
   private readonly requestTimeout = 15000;
+  private readonly retryDelay = 2000;
+  private readonly retryCount = 2;
 
   constructor(private http: HttpClient) {}
 
@@ -29,13 +31,20 @@ export class YahooFinanceService {
   ): Observable<ChartDataPoint[]> {
 
     const params = new HttpParams()
+      .set('symbol', symbol)
       .set('range', range)
       .set('interval', interval);
 
     return this.http
-      .get<ChartData>(`${this.baseChartUrl}/${symbol.toUpperCase()}`, { params })
+      .get<ChartData>(`${this.baseChartUrl}`, { params })
       .pipe(
         timeout(this.requestTimeout),
+        retryWhen(errors =>
+          errors.pipe(
+            delay(this.retryDelay),
+            take(this.retryCount)
+          )
+        ),
         map(response => this.parseChartData(response)),
         catchError(err => {
           console.error('Chart data error for', symbol, ':', err);
