@@ -1,0 +1,16 @@
+{
+  "framework": null,
+  "buildCommand": "ng build --configuration production",
+  "outputDirectory": "dist/fin-grid/browser",
+
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

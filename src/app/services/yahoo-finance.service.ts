@@ -1,13 +1,9 @@
-import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, of, forkJoin, throwError } from 'rxjs';
-import { map, catchError, timeout, retryWhen, delay, take } from 'rxjs/operators';
+import {Injectable} from '@angular/core';
+import {HttpClient, HttpParams} from '@angular/common/http';
+import {forkJoin, Observable, of} from 'rxjs';
+import {catchError, delay, map, retryWhen, take, timeout} from 'rxjs/operators';
 
-import {
-  ChartData,
-  ChartDataPoint,
-  QuoteData
-} from '../shared/models/finance.models';
+import {ChartData, ChartDataPoint, QuoteData} from '../shared/models/finance.models';
 
 @Injectable({
   providedIn: 'root'
@@ -164,7 +160,7 @@ export class YahooFinanceService {
       const timestamps = chart.timestamp;
       const quotes = chart.indicators.quote[0];
 
-      const data = timestamps.map((ts, index) => ({
+      return timestamps.map((ts, index) => ({
         timestamp: ts,
         open: quotes.open?.[index] ?? 0,
         high: quotes.high?.[index] ?? 0,
@@ -173,8 +169,6 @@ export class YahooFinanceService {
         volume: quotes.volume?.[index] ?? 0,
         adjclose: quotes.close?.[index] ?? 0
       })).filter(p => p.close > 0);
-
-      return data;
     } catch (err) {
       console.error('Error parsing chart data:', err);
       return [];
